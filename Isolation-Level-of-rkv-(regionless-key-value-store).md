@@ -13,10 +13,10 @@ First, lets clarify the implications of various isolation levels people commonly
 * SERIALIZABLE
 <br>guarantee to have no dirty read, no non-repeatable read, nor phantom read. Phantom read is that inside a transaction, selectings of multiple data on basis of filter (so called scanning) present different sets.<br/>
 
-Our rkv system has not provide op-group transaction yet. Nonetheless, rkv deliberately presents guarantee for single op (get/put), as single op involves multi components like indexer and back-end storage replicas, and affect their status. Based on the consensus of ISO standard, rkv pragmatically provides SERIALIZABLE isolation for its get/put operation.
+Our rkv system has not provide op-group transaction yet. Nonetheless, rkv deliberately presents guarantee for single op (get/put), as single op involves multi components like indexer and back-end storage replicas, and affect their status. Based on the consensus of ISO standard, rkv with synchronous replication only pragmatically provides SERIALIZABLE isolation for its get/put operation, but rkv with asynchronous replication is READ-UNCOMMITTED in general.
 
 ## Snapshot Isolation
-not in ISO Standard, but commonly received definition. Snapshot isolation performs all reads/writes of data as of a particular snapshot of the database state which contains only committed data. This snapshot remains constant throughout the lifetime of the transaction. As rkv guarantees repeatable-read against only committed data, it is considered satisfying snapshot isolation.
+not in ISO Standard, but commonly received definition. Snapshot isolation performs all reads/writes of data as of a particular snapshot of the database state which contains only committed data. This snapshot remains constant throughout the lifetime of the transaction. As rkv with synchronous replication only guarantees repeatable-read against only committed data, it is considered satisfying snapshot isolation.
 
 // todo: For serializable level, there exists further finer-grained terms (//todo: elaborate).
 
