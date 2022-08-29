@@ -18,5 +18,6 @@ Our rkv system has not provide op-group transaction yet. Nonetheless, rkv delibe
 ## Snapshot Isolation
 not in ISO Standard, but commonly received definition. Snapshot isolation performs all reads/writes of data as of a particular snapshot of the database state which contains only committed data. This snapshot remains constant throughout the lifetime of the transaction. As rkv with synchronous replication only guarantees repeatable-read against only committed data, it is considered satisfying snapshot isolation.
 
-// todo: For serializable level, there exists further finer-grained terms (//todo: elaborate).
-
+## Finer-grained Serializable Isolation
+* 1SR (one-copy serializability)
+<br>the isolation guarantee is equivalent to serializability in an unreplicated system with “one copy” of every data item. Our rkv with asynchronous replication is NOT 1SR, whileas rkv having synchronous replication only indeed is.<br/>
