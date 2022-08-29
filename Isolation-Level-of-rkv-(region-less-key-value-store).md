@@ -1,0 +1,18 @@
+This wiki dedicates to isolation: which isolation level our rkv provides.
+
+Isolation level, is the statements of guarantees that the system (typically databases, but could be any others) promises when multiple transactions (operations or operation groups) are concurrently happening.
+
+First, lets clarify the implications of various isolation levels people commonly refer to as ISO-SQL Standard:
+* READ-UNCOMMITTED
+<br>not much guarantee; almost anything could be possible. <br/>
+* READ-COMMITTED
+<br>guarantee to have no dirty read. The dirty read is that data interim change exposed prematurely outside of the transaction. </br>
+* REPEATABLE-READ
+<br>guarantee to have no dirty read, nor non-repeatable read. The non-repeatable read is that inside a transaction, readings same single data present different value.</br>
+* SERIALIZABLE
+<br>guarantee to have no dirty read, no non-repeatable read, nor phantom read. Phantom read is that inside a transaction, selectings multiple data on basis of filter present different sets.<br/>
+
+Our rkv system has not provide op-group transaction yet. Nonetheless, rkv deliberately presents guarantee for single op (get/put), as single op involves multi components like indexer and back-end storage replicas, and affect their status. Based on the consensus of ISO standard, rkv provides SERIALIZABLE isolation for its get/put operation.
+
+// todo: For serializable level, there exists further finer-grained terms (//todo: elaborate).
+
