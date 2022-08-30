@@ -22,4 +22,4 @@ not in ISO Standard, but commonly received definition. Snapshot isolation perfor
 * 1SR (one-copy serializability)
 <br>the isolation guarantee is equivalent to serializability in an unreplicated system with “one copy” of every data item. Our rkv with asynchronous replication is NOT 1SR, whileas rkv having synchronous replication only indeed is.<br/>
 * Strict Serializable
-<br>besides 1SR, it guarantees that if a transaction X completed before transaction Y started (in real time) then X will be placed before Y in the serial order that the system guarantees equivalence to. Our rkv, if only synchronous replication allowed, is considered strict serializable - it has causal ordering by revision. </br>
+<br>besides 1SR, it guarantees that if a transaction X completed before transaction Y started (in real time) then X will be placed before Y in the serial order that the system guarantees equivalence to. Our rkv, if only synchronous replication allowed, is considered strict serializable - it has causal ordering by revision, before the revision number is exhausted. </br>
