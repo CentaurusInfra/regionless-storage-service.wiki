@@ -4,6 +4,7 @@ Caching is a well understood technology in modern systems. To essence, caching k
 
 ## Purpose of smart caching
 First of all, we need ask the question: what problem this smart caching is to solve?
+* to optimize read latency of clients???
 
 ## Features of smart caching
 // todo
