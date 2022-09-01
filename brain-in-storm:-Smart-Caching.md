@@ -13,3 +13,7 @@ First of all, we need ask the question: what problem this smart caching is to so
 
 ## Features of smart caching
 // todo
+
+## Papers that might be interesting
+1. [Interest-based cooperative caching in multi-hop wireless network](https://core.ac.uk/download/pdf/234899272.pdf)
+1. [Caching on the Move: A User Interest-Driven Caching Strategy for D2D Content Sharing](https://ieeexplore.ieee.org/abstract/document/8627946)
