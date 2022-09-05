@@ -10,8 +10,36 @@ First of all, we need ask the question: what problem this smart caching is to so
     * key(specific key, or filter-based selection), 
     * revisions (specific, range, or just the latest), 
     * value (or reference)
+Smart caching of rkv will serve rkv clients with read-list-watch related ops, not write related. In CRUDLW terms, smart caching helps to speed up RLW, excluding CUD.
+
+![smart-caching-overall](https://user-images.githubusercontent.com/16367914/188491272-d86ad738-4d33-4909-8b4f-97e14117d06f.jpg)
+
+Smart caching service positions as an external system of rkv. Its purposes to reduce RLW latency of rkv clients.
+
+Multiple smart caching services can be deployed, ideally at places close to clients.
 
 ## Features of smart caching
+Smart caching cooperates with rkv client and rkv server,
+* accepts rkv client request of RLW and returns response as if it was a rkv server (after the caching is ready);
+* accepts rkv client request of opening/closing interests, and responds the status of cached data of interests;
+
+## Smart caching API
+### RLW set
+same as rkv RLW API
+### Interest set
+* Opening interest
+<br/> HTTP restful style
+  * request: 
+    <br/>  PUT /interests
+    <br/>      body {"key-pattern":"*-wildcard-string", "rev-from":"optional-0-default", "rev-to":"optional-latest-default"}
+  * response: 
+    <br/>  201 interest-id
+
+* Closing interest
+<br/> HTTP restful style
+<br/> DELETE /interests/{interest-id}
+
+## Design proposal
 // todo
 
 ## Papers that might be interesting
