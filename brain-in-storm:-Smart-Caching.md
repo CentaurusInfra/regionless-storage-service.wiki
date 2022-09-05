@@ -10,6 +10,7 @@ First of all, we need ask the question: what problem this smart caching is to so
     * key(specific key, or filter-based selection), 
     * revisions (specific, range, or just the latest), 
     * value (or reference)
+
 Smart caching of rkv will serve rkv clients with read-list-watch related ops, not write related. In CRUDLW terms, smart caching helps to speed up RLW, excluding CUD.
 
 ![smart-caching-overall](https://user-images.githubusercontent.com/16367914/188491272-d86ad738-4d33-4909-8b4f-97e14117d06f.jpg)
