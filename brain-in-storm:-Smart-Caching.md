@@ -28,16 +28,23 @@ Smart caching cooperates with rkv client and rkv server,
 ### RLW set
 same as rkv RLW API
 ### Interest set
-* Opening interest
 <br/> HTTP restful style
+* Opening interest
   * request: 
     <br/>  PUT /interests
-    <br/>      body {"key-pattern":"*-wildcard-string", "rev-from":"optional-0-default", "rev-to":"optional-latest-default"}
-  * response: 
+    <br/>      body {"key-path":"full-or-partial-key-path", "rev-from":"optional-current-rev-default", "rev-to":"optional-latest-default"}
+  * response:
     <br/>  201 interest-id
 
+* Querying interest cache status
+<br/> GET /interests/{interest-id}
+      <br/> response: 200, body {"status": "ready" | "pending"}; or 404 if not exists or deleted
+
+* Renewing interest
+<br/> PUT /interests/{interest-id}
+      <br/> body: optional, e.g. {"expire-after": "30s"}
+
 * Closing interest
-<br/> HTTP restful style
 <br/> DELETE /interests/{interest-id}
 
 ## Design proposal
