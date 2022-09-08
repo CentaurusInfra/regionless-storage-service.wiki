@@ -26,7 +26,8 @@ Smart caching cooperates with rkv client and rkv server,
 
 ## Smart caching API
 ### RLW set
-same as rkv RLW API
+<br/>same as rkv RLW API.
+<br/>key MUST be expressed as interesting and cache status is ready; otherwise 501(not registered as interest) or 503 (cache not ready) is returned.
 ### Interest set
 <br/> HTTP restful style
 * Opening interest
