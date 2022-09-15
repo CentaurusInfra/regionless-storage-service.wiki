@@ -21,32 +21,14 @@ Multiple smart caching services can be deployed, ideally at places close to clie
 
 ## Features of smart caching
 Smart caching cooperates with rkv client and rkv server,
-* accepts rkv client request of RLW and returns response as if it was a rkv server (after the caching is ready);
-* accepts rkv client request of opening/closing interests, and responds the status of cached data of interests;
+* accepts rkv client request of RLW and returns response as if it was a rkv server 
+  * before the caching is ready - request will forward to rkv server and its response will be sent back;
+  * when the caching is ready - request will be served by smart cache directly;
 
 ## Smart caching API
 ### RLW set
 <br/>same as rkv RLW API.
 <br/>key MUST be expressed as interesting and cache status is ready; otherwise 501(not registered as interest) or 503 (cache not ready) is returned.
-### Interest set
-<br/> HTTP restful style
-* Opening interest
-  * request: 
-    <br/>  PUT /interests
-    <br/>      body {"key-path":"full-or-partial-key-path", "rev-from":"optional-current-rev-default", "rev-to":"optional-latest-default"}
-  * response:
-    <br/>  201 interest-id
-
-* Querying interest cache status
-<br/> GET /interests/{interest-id}
-      <br/> response: 200, body {"status": "ready" | "pending"}; or 404 if not exists or deleted
-
-* Renewing interest
-<br/> PUT /interests/{interest-id}
-      <br/> body: optional, e.g. {"expire-after": "30s"}
-
-* Closing interest
-<br/> DELETE /interests/{interest-id}
 
 ## Design proposal
 // todo
