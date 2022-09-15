@@ -22,13 +22,12 @@ Multiple smart caching services can be deployed, ideally at places close to clie
 ## Features of smart caching
 Smart caching cooperates with rkv client and rkv server,
 * accepts rkv client request of RLW and returns response as if it was a rkv server 
-  * before the caching is ready - request will forward to rkv server and its response will be sent back;
+  * before the caching is ready - request will be forward to rkv server and its response will be sent back;
   * when the caching is ready - request will be served by smart cache directly;
 
 ## Smart caching API
 ### RLW set
 <br/>same as rkv RLW API.
-<br/>key MUST be expressed as interesting and cache status is ready; otherwise 501(not registered as interest) or 503 (cache not ready) is returned.
 
 ## Design proposal
 // todo
