@@ -26,8 +26,21 @@ Smart caching cooperates with rkv client and rkv server,
   * when the caching is ready - request will be served by smart cache directly;
 
 ## Smart caching API
-### RLW set
+### Data API (RLW set)
 <br/>same as rkv RLW API.
+### Cache control API
+<br/> not mandatory for client to work with smart caching service, but supplementary to provide hints(interests) if client knows for sure; cache service would leverage the hints to further increase cache efficiency.
+<br/> Cache control API is client session based gRPC bi-directional protocol. Clients sends stream of cache hint messages, and service sends stream of status of cache hint processing. Until tear-down of a client session, cache service will strive to keep up with rkv data sources.
+| cache hint message type | request message body | response status |
+| --- | --- | --- |
+| request to cache | key path, revision range | pending/ready |
+| request to stop | key-path | ACK (OK) |
+| query of cache | key path, revision range | pending/ready/none |
+
+## Non-functional requirements
+* Performance - caching is all about performance.With cached data in place, smart caching - if deployed at vicinity of clients - should respond read request in less than 1 ms latency on top of the network cost.
+* Consistency - cache guarantees sequential eventual consistency only.
+* Scalability - typical client has one smart cache service only; however, there exists multiple caches in whole system to serve clients of diverse locations. Smart caching should be able to scale to massive number of caches without bringing rkv system to its knee.
 
 ## Design proposal
 // todo
