@@ -15,15 +15,15 @@ Smart caching of rkv will serve rkv clients with read-list-watch related ops, no
 
 ![smart-caching-overall](https://user-images.githubusercontent.com/16367914/188491272-d86ad738-4d33-4909-8b4f-97e14117d06f.jpg)
 
-Smart caching service positions as an external system of rkv. Its purposes to reduce RLW latency of rkv clients.
+Smart caching service positions as an __external__ system of rkv. Its purposes to reduce RLW latency of rkv clients.
 
 Multiple smart caching services can be deployed, ideally at places close to clients.
 
 ## Features of smart caching
 Smart caching cooperates with rkv client and rkv server,
 * accepts rkv client request of RLW and returns response as if it was a rkv server 
-  * before the caching is ready - request will be forward to rkv server and its response will be sent back;
-  * when the caching is ready - request will be served by smart cache directly;
+  * If possible, request will be served by smart cache directly w/o involving rkv service;
+  * If no where of the caching is able to fulfill the request, request will eventually forward to rkv server to fulfill.
 
 ## Smart caching API
 ### Data API (RLW set)
