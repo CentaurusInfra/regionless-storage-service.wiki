@@ -42,8 +42,39 @@ Smart caching cooperates with rkv client and rkv server,
 * Consistency - cache guarantees sequential eventual consistency only.
 * Scalability - typical client has one smart cache service only; however, there exists multiple caches in whole system to serve clients of diverse locations. Smart caching should be able to scale to massive number of caches without bringing rkv system to its knee.
 
+## Technical challenge
+The most critical challenge of rkv smart caching is reuse the data that already being serviced by rkv so as to minimize load pressure to rkv core. In facilitate the data reuse, data should be temporarily stored in the smart caching system (ideally in distributed manner to avoid centralization), and request to access data could be eventually serviced with the cached data, in lieu of being serviced by rkv core.
+
+A Hierarchy of smart cache nodes is able to address such challenge. Each node has arbitrary sized memory as data cache; it receives interest messages (expressing what data is to access, instead how). If the requested data is already in its local cache, it responds with the cached data wrapped in data message; if not found locally, it puts the interest in pending table and forwards the request message to next hop (by looking up its interest forward information base), after the upstream node returns the content message, it responds the data back to the requester, and removes interest from the pending table - this node also can store the data in its local cache at this time. If the incoming interest is already in pending, there is an outstanding process already, the node will wait till the content message returned and responds all the sequesters.
+![cache-node-hierarchy](https://user-images.githubusercontent.com/16367914/191585718-4619e4ad-d37d-47b8-9d48-d4046c21f090.jpg)
+
+### Interest message
+Interest expresses what of the data, not how/where of it. It consists of 2 fields
+| field | example |
+| --- | --- |
+| name | a/b/c/d |
+| range | { "from": rev1, "to": rev2 } |
+
+### Content Message
+| field | example |
+| --- | --- |
+| name | a/b/c/d |
+| range | { "from": rev1, "to": rev2 } |
+| content-static | base-64 encoded raw data |
+| content-dynamic | moniker of content stream (TBD) |
+
 ## Design proposal
-// todo
+Smart cache system consists of 3 types of components - leaf, internal node, and rkv adapter. 
+![rkv-smart-cache-client](https://user-images.githubusercontent.com/16367914/191586277-764466a6-55c1-45c5-b004-9883c449f60a.jpg)
+
+### rkv Smart Cache Leaf
+This component accepts rkv client RLW requests and serve them directly in its local cache store unless a hit miss - interest message would be composed and sent to its next hop node; after content message is returned, responds to rkv client and also put the data in local cache store. Local cache store has eviction policy (like LRU).
+ 
+### rkv Smart Cache Adapter
+Adapter translate interest message to RLW op, interacting with rkc core to fetch data, abd wrap response in content message. It does not have local cache.
+
+### Smart cache node
+Internal nodes forms a hierarchy that one is able to forward unfulfilled interest to next hop, by longest prefix matching of rules. Each node has arbitrarily sized cache, which could employes its own eviction policy (LRU, or random eviction).
 
 ## Papers that might be interesting
 1. [Interest-based cooperative caching in multi-hop wireless network](https://core.ac.uk/download/pdf/234899272.pdf)
