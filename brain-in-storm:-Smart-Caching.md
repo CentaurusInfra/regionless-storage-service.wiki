@@ -52,7 +52,7 @@ The nodes form a hierarchical structure, each node identifies the upstream node 
 
 ![routing-hierarchy-simplest](https://user-images.githubusercontent.com/16367914/192058550-1efcfef9-75c3-41ac-a970-fb1c03d8c632.jpg)
 
-Content name rules could be more complicated. Below exemplary hierarchy has dedicated node chain for a/b/c/e prefixed path besides the default one; nodes at a/b/c/d chain could have customized cache store and cache policy.
+Content name rules could be more complicated. Below exemplary hierarchy has dedicated node chain for a/b/c/e prefixed path besides the default one; nodes at a/b/c/d chain could have customized cache store and cache policy. node-1 rules are [\*==>node-2, a/b/c/d==>node-5, node5 rule [a/b/c/d/e==>node-6].
   
 ![routing-hierarchy-w-hotspot](https://user-images.githubusercontent.com/16367914/192068884-813ae07b-309a-40fd-9b2e-a0908a9469c5.jpg)
 
