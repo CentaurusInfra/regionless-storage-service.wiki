@@ -48,9 +48,13 @@ The most critical challenge of rkv smart caching is reuse the data that already 
 A Hierarchy of smart cache nodes is able to address such challenge. Each node has arbitrary sized memory as data cache; it receives interest messages (expressing what data is to access, instead how). If the requested data is already in its local cache, it responds with the cached data wrapped in data message; if not found locally, it puts the interest in pending table and forwards the request message to next hop (by looking up its interest forward information base), after the upstream node returns the content message, it responds the data back to the requester, and removes interest from the pending table - this node also can store the data in its local cache at this time. If the incoming interest is already in pending, there is an outstanding process already, the node will wait till the content message returned and responds all the sequesters.
 ![cache-node-hierarchy](https://user-images.githubusercontent.com/16367914/191585718-4619e4ad-d37d-47b8-9d48-d4046c21f090.jpg)
 
-The nodes form a hierarchical structure, by content name rules. For example, the simplest structure like below have node-1 has rules [\*==>node-2], node-2 rule [\*==>node-3], node-3 rule [\*==>node-4], all use their default upstream node, respectively:
+The nodes form a hierarchical structure, each node identifies the upstream node for a specific interest message by looking up the content name rules. For example, the simplest structure like below have node-1 has rules [\*==>node-2], node-2 rule [\*==>node-3], node-3 rule [\*==>node-4], all use their default upstream node, respectively:
 
 ![routing-hierarchy-simplest](https://user-images.githubusercontent.com/16367914/192058550-1efcfef9-75c3-41ac-a970-fb1c03d8c632.jpg)
+
+Content name rules could be more complicated. Below exemplary hierarchy has dedicated node chain for a/b/c/e prefixed path besides the default one; nodes at a/b/c/d chain could have customized cache store and cache policy.
+  
+![routing-hierarchy-w-hotspot](https://user-images.githubusercontent.com/16367914/192068884-813ae07b-309a-40fd-9b2e-a0908a9469c5.jpg)
 
 ### Interest message
 Interest expresses what of the data, not how/where of it. It consists of 2 fields
