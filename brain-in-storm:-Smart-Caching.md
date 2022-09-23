@@ -79,3 +79,4 @@ Internal nodes forms a hierarchy that one is able to forward unfulfilled interes
 ## Papers that might be interesting
 1. [Interest-based cooperative caching in multi-hop wireless network](https://core.ac.uk/download/pdf/234899272.pdf)
 1. [Caching on the Move: A User Interest-Driven Caching Strategy for D2D Content Sharing](https://ieeexplore.ieee.org/abstract/document/8627946)
+1. [wikipedia page: information-centered networking caching policies](https://en.wikipedia.org/wiki/Information-centric_networking_caching_policies)
