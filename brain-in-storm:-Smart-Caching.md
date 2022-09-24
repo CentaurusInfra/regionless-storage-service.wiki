@@ -84,6 +84,17 @@ Adapter translate interest message to RLW op, interacting with rkc core to fetch
 ### Smart cache node
 Internal nodes forms a hierarchy that one is able to forward unfulfilled interest to next hop, by longest prefix matching of rules. Each node has arbitrarily sized cache, which could employes its own eviction policy (LRU, or random eviction).
 
+### Walk through: clients of different regions using smart caching to read key of certain revision
+Given below structure (this may not be the ideal structure; for demo purpose only),
+![smart-cache-clients-sample](https://user-images.githubusercontent.com/16367914/192069965-9c5cc39e-6f06-4788-b082-3147d79d3bed.jpg)
+client-1, client-2 and client-3 are in different regions, and each has its cache leaf in vicinity. 
+
+1. client-1 at region-1 request to read a/x of revision r, leaf node decides cache miss and forward interest message to node-1. and node-1 cache miss and forward node-2, so on till rkv-adapter-1. rkv-adapter-1 issues read a/x with rev r, and gets back the value, wrapped in content message, which traverses along the reverse path back to leaf-1; some nodes(say node-2) on the path may decide to store the content in its cache store.
+2. client-2 at region-2 request to read a/x of rev r, too. Its leaf (leaf-2) decides cache miss; interest message would be forward to node-1, then node-2 - where it hit the cache and return the content back.
+3. client-1 requests to read b/y of rev k; the interest message would go via node-1, node-5 and node-6 till adapter-2; after adatoer-2 gets back the value, the wrapped content message would go back eventually to leaf-1; some nodes (say node-1, node-6) at the path store the content in their content store.
+4. client-3 at region 3 also request to read b/y of rev k. Its leaf node (leaf-3) decides cache miss, and interest message will go to node-4, where is a miss and in turn forward to node-5, where is also a miss and forwards to node-6, where is a hit - the content message is sent back via node-5 and node-4, where they may decide to cache it (say node-4 caches).
+5. client-2 later request for y/b of rev k. Its leaf knows it is a miss, and interest message go to node-4, where the content be found in store, and immediately returned back to leaf-2.
+
 ## Papers that might be interesting
 1. [Interest-based cooperative caching in multi-hop wireless network](https://core.ac.uk/download/pdf/234899272.pdf)
 1. [Caching on the Move: A User Interest-Driven Caching Strategy for D2D Content Sharing](https://ieeexplore.ieee.org/abstract/document/8627946)
