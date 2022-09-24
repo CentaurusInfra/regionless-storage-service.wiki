@@ -86,7 +86,8 @@ Internal nodes forms a hierarchy that one is able to forward unfulfilled interes
 
 ### Walk through: clients of different regions using smart caching to read key of certain revision
 Given below structure (this may not be the ideal structure; for demo purpose only),
-![smart-cache-clients-sample](https://user-images.githubusercontent.com/16367914/192069965-9c5cc39e-6f06-4788-b082-3147d79d3bed.jpg)
+![smart-cache-clients-sample](https://user-images.githubusercontent.com/16367914/192071347-be5e365e-1324-4d9d-864f-ef2276c7024f.jpg)
+
 client-1, client-2 and client-3 are in different regions, and each has its cache leaf in vicinity. 
 
 1. client-1 at region-1 request to read a/x of revision r, leaf node decides cache miss and forward interest message to node-1. and node-1 cache miss and forward node-2, so on till rkv-adapter-1. rkv-adapter-1 issues read a/x with rev r, and gets back the value, wrapped in content message, which traverses along the reverse path back to leaf-1; some nodes(say node-2) on the path may decide to store the content in its cache store.
