@@ -72,7 +72,7 @@ Interest expresses what of the data, not how/where of it. It consists of 2 field
 | content-dynamic | moniker of content stream (TBD) |
 
 ## Design proposal
-Smart cache system consists of 3 types of components - leaf, internal node, and rkv adapter. 
+Providing cache for static data( of key with known revisions), smart cache system consists of 3 types of components - leaf, internal node, and rkv adapter. For dynamic data (e.g. watch request), there should exist other components that facilitate their reuses (TBD). 
 ![rkv-smart-cache-client](https://user-images.githubusercontent.com/16367914/191586277-764466a6-55c1-45c5-b004-9883c449f60a.jpg)
 
 ### rkv Smart Cache Leaf
