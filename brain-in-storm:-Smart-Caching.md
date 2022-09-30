@@ -56,6 +56,9 @@ Content name rules could be more complicated. Below exemplary hierarchy has dedi
   
 ![routing-hierarchy-w-hotspot](https://user-images.githubusercontent.com/16367914/192068884-813ae07b-309a-40fd-9b2e-a0908a9469c5.jpg)
 
+### Alternative distributed caching
+DHT(distributed hash table)/Consistent-Hashing is also able to provide distributed cache. It is well known solution; however, the client has to get the configuration of all participating nodes so as to get hold of the proper node holding the caching, plus the loads(caching in this case) of each node is roughly evenly distributed. In rkv smart caching system, we'd like to have simplest client configuration, and there is no predictable load distribution pattern.
+
 ### Interest message
 Interest expresses what of the data, not how/where of it. It consists of 2 fields
 | field | example |
