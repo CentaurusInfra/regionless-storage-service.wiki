@@ -75,7 +75,7 @@ Interest expresses what of the data, not how/where of it. It consists of 2 field
 | content-static | base-64 encoded raw data |
 | content-dynamic | moniker of content stream (TBD) |
 
-For now, static content request accepts one key and one revision - its corresponding raw data is {code: \<http status code\>, value: \<value>\}
+For now, static content request accepts one key and one revision - its corresponding raw data is [{rev: \<rev\>, code: \<http status code\>, value: \<value>\}]
 
 ## Design proposal
 Providing cache for static data( of key with known revisions), smart cache system consists of 3 types of components - leaf, internal node, and rkv adapter. For dynamic data (e.g. watch request), there should exist other components that facilitate their reuses (TBD). 
