@@ -86,7 +86,7 @@ This component accepts rkv client RLW requests and serve them directly in its lo
 
 Leaf accpets content update like below
 ```bash
-curl -XPOST -H "Content-Type: application/json" http://127.0.0.1:10305/contents -d '{"name":"k", "revStart":1, "revEnd":1, "contentStatic":[{"rev":1, "code":200, "value":"hello world:)"}]}'
+curl -XPOST -H "Content-Type: application/json" http://127.0.0.1:10305/contents -d '{"name":"k", "revStart":1, "revEnd":1, "contentStatic":[{"rev":1, "code":200, "value":"hello world"}]}'
 ```
  
 ### rkv Smart Cache Adapter
