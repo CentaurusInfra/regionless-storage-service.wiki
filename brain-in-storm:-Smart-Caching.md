@@ -86,7 +86,7 @@ This component accepts rkv client RLW requests and serve them directly in its lo
 
 Leaf accepts rkv client request like below:
 ```bash
-curl -l http://127.0.0.1:8091/kv?key=k\&rev=1
+curl http://127.0.0.1:8091/kv?key=k\&rev=1
 ```
 Leaf accepts content update like below
 ```bash
