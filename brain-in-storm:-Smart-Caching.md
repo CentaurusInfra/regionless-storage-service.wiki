@@ -84,9 +84,13 @@ Providing cache for static data( of key with known revisions), smart cache syste
 ### rkv Smart Cache Leaf
 This component accepts rkv client RLW requests and serve them directly in its local cache store unless a hit miss - interest message would be composed and sent to its next hop node; after content message is returned, responds to rkv client and also put the data in local cache store. Local cache store has eviction policy (like LRU).
 
-Leaf accpets content update like below
+Leaf accepts rkv client request like below:
 ```bash
-curl -XPOST -H "Content-Type: application/json" http://127.0.0.1:10305/contents -d '{"name":"k", "revStart":1, "revEnd":1, "contentStatic":[{"rev":1, "code":200, "value":"hello world"}]}'
+curl -l http://127.0.0.1:8091/kv?key=k\&rev=1
+```
+Leaf accepts content update like below
+```bash
+curl -XPOST -H "Content-Type: application/json" http://127.0.0.1:10085/contents -d '{"name":"k", "revStart":1, "revEnd":1, "contentStatic":[{"rev":1, "code":200, "value":"hello world"}]}'
 ```
  
 ### rkv Smart Cache Adapter
