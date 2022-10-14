@@ -96,6 +96,11 @@ curl -XPOST -H "Content-Type: application/json" http://127.0.0.1:10085/contents 
 ### rkv Smart Cache Adapter
 Adapter translate interest message to RLW op, interacting with rkc core to fetch data, abd wrap response in content message. It does not have local cache.
 
+it accepts interest message like below:
+```bash
+curl -XPOST  http://127.0.0.1:10086/interests -H 'Content-Type: application/json' -d '{"name":"k", "revStart":1, "revEnd":1}'
+```
+
 ### Smart cache node
 Internal nodes forms a hierarchy that one is able to forward unfulfilled interest to next hop, by longest prefix matching of rules. Each node has arbitrarily sized cache, which could employes its own eviction policy (LRU, or random eviction).
 
