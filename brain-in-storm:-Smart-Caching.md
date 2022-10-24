@@ -104,6 +104,23 @@ curl -XPOST  http://127.0.0.1:10086/interests -H 'Content-Type: application/json
 ### Smart cache node
 Internal nodes forms a hierarchy that one is able to forward unfulfilled interest to next hop, by longest prefix matching of rules. Each node has arbitrarily sized cache, which could employes its own eviction policy (LRU, or random eviction).
 
+## Minimalist Test Environment
+To evaluate the user experience of smart caching, a small system as below is helpful.
+Below is the commands to set the system up, assuming the external rkv service is available at http://172.17.2.3:8090/kv:
+```bash
+cd smart-caching
+npm install
+# todo: starting smart caching node network
+# starting leaf
+npm run leaf 
+# starting adapter
+npm run adapter
+```
+User could access smart caching by
+```bash
+curl http://127.0.0.1:8090/kv?key=k\&rev=1
+```
+
 ### Walk through: clients of different regions using smart caching to read key of certain revision
 Given below structure (this may not be the ideal structure; for demo purpose only),
 ![smart-cache-clients-sample](https://user-images.githubusercontent.com/16367914/192071347-be5e365e-1324-4d9d-864f-ef2276c7024f.jpg)
